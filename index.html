@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width,initial-scale=1" name="viewport">
+        <title>Nexus IoT | Monitoramento</title>
+        <link href="./css/style.css" rel="stylesheet">
+        <meta content="Dashboard de telemetria simulada." name="description">
+        <script defer="True" src="./js/app.js"></script>
+    </head>
+    <body>
+        <header><strong>◈ NEXUS / IoT</strong><span class="pill"><span class="dot"></span> Simulação local</span></header>
+        <main>
+            <span class="eyebrow">Central de telemetria</span>
+            <div class="row between">
+                <h2>Visão geral do ambiente</h2>
+                <div class="row"><button class="secondary" id="pause">Pausar</button><button id="export">Exportar CSV</button></div>
+            </div>
+            <p>Dados sintéticos atualizados a cada 2 segundos. Nenhum dispositivo físico está conectado.</p>
+            <div class="grid stats">
+                <article class="card">
+                    <span>Temperatura</span>
+                    <div class="big" id="temp">—</div>
+                    <small>Sensor virtual DHT22</small>
+                </article>
+                <article class="card">
+                    <span>Umidade</span>
+                    <div class="big" id="hum">—</div>
+                    <small>Umidade relativa</small>
+                </article>
+                <article class="card">
+                    <span>Dispositivos virtuais</span>
+                    <div class="big">3/3</div>
+                    <small>Conexão simulada</small>
+                </article>
+            </div>
+            <section class="section grid">
+                <article class="card">
+                    <h3>Temperatura (°C)</h3>
+                    <canvas aria-label="Histórico de temperatura" class="chart" height="210" id="tc" width="600"></canvas>
+                </article>
+                <article class="card">
+                    <h3>Umidade (%)</h3>
+                    <canvas aria-label="Histórico de umidade" class="chart" height="210" id="hc" width="600"></canvas>
+                </article>
+            </section>
+            <section class="grid">
+                <article class="card">
+                    <h3>Controle de dispositivos</h3>
+                    <div class="device"><span>Iluminação virtual</span><button id="light">Desligada</button></div>
+                    <hr style="border:0;border-top:1px solid #25453b">
+                    <div class="device"><span>Ventilação virtual</span><button id="fan">Desligada</button></div>
+                    <p>Os controles alteram apenas a simulação.</p>
+                </article>
+                <article class="card">
+                    <h3>Alertas térmicos</h3>
+                    <label>Limite (°C) <input id="limit" max="45" min="15" type="number" value="28"/></label>
+                    <p id="alert" role="status"></p>
+                    <button class="secondary" id="heat">Simular aquecimento</button>
+                </article>
+            </section>
+            <section class="card section">
+                <h3>Registro de eventos</h3>
+                <div class="logs" id="logs"></div>
+            </section>
+        </main>
+        <footer>Nexus IoT · Protótipo de interface · Sem autenticação ou MQTT real<br/>Projeto pessoal de Rahuan Rebello · Demonstração de portfólio</footer>
+    </body>
+</html>
